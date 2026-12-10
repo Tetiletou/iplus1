@@ -1,0 +1,46 @@
+# Configuration du blogue (journal de bord) du projet iplus1.
+# Documentation : https://gohugo.io/configuration/
+
+# Adresse publique du site. En production, le workflow GitHub Actions
+# la remplace par celle que fournit GitHub Pages (option --baseURL).
+baseURL = "https://tetiletou.github.io/iplus1/"
+title = "iplus1 · journal de bord"
+theme = "PaperMod"
+
+# Langue et fuseau horaire : dates et libellés du thème en français,
+# heures interprétées à l'heure du Québec.
+defaultContentLanguage = "fr"
+locale = "fr-CA"
+timeZone = "America/Toronto"
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  # Sections listées sur la page d'accueil : seulement le journal.
+  mainSections = ["journal"]
+  ShowReadingTime = true
+  ShowPostNavLinks = true
+  ShowCodeCopyButtons = true
+  ShowBreadCrumbs = false
+  defaultTheme = "auto"   # clair ou sombre selon le réglage du système
+
+  # Courte présentation en haut de la page d'accueil.
+  [params.homeInfoParams]
+    Title = "Journal de bord d'iplus1"
+    Content = "Suivi du développement d'iplus1, une application web pour comptabiliser et noter l'input compréhensible consommé dans plusieurs langues. Projet du cours INF1410 (Université TÉLUQ)."
+
+  [[params.socialIcons]]
+    name = "github"
+    url = "https://github.com/Tetiletou/iplus1"
+
+# Menu en haut de page.
+[menus]
+  [[menus.main]]
+    name = "Journal"
+    pageRef = "/journal"
+    weight = 10
+  [[menus.main]]
+    name = "Étiquettes"
+    pageRef = "/tags"
+    weight = 20

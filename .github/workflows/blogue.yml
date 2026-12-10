@@ -1,0 +1,75 @@
+# Construit le blogue Hugo (dossier blogue/) et le publie sur GitHub Pages.
+# Adapté du modèle officiel de Hugo :
+# https://gohugo.io/host-and-deploy/deploy-to-github-pages/
+# Simplifié : pas de Dart Sass, Go, Node.js ni cache, inutiles pour ce site.
+name: Publier le blogue
+
+on:
+  # À chaque push sur main qui touche le blogue ou ce fichier.
+  push:
+    branches:
+      - main
+    paths:
+      - "blogue/**"
+      - ".github/workflows/blogue.yml"
+  # Bouton « Run workflow » dans l'onglet Actions (lancement manuel).
+  workflow_dispatch:
+
+# Droits minimaux du jeton GITHUB_TOKEN pour ce workflow.
+permissions:
+  contents: read   # lire le code
+  pages: write     # publier sur GitHub Pages
+  id-token: write  # prouver à Pages que le déploiement vient bien de ce dépôt
+
+# Un seul déploiement à la fois ; on ne coupe pas celui qui est en cours.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.172.0
+  TZ: America/Toronto
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Récupérer le dépôt (avec le thème en sous-module)
+        uses: actions/checkout@v7
+        with:
+          submodules: recursive
+
+      - name: Configurer GitHub Pages
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Installer Hugo
+        run: |
+          curl -sfL --output-dir "${{ runner.temp }}" -O "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          mkdir -p "${HOME}/.local/hugo"
+          tar -C "${HOME}/.local/hugo" -xf "${{ runner.temp }}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "${HOME}/.local/hugo" >> "${GITHUB_PATH}"
+
+      - name: Construire le site
+        run: |
+          hugo build \
+            --source blogue \
+            --gc \
+            --minify \
+            --baseURL "${{ steps.pages.outputs.base_url }}/"
+
+      - name: Téléverser le site construit
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: blogue/public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Déployer sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
