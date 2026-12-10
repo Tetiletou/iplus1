@@ -221,3 +221,8 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Hugo (blogue/) : fichiers générés par la construction du site
+blogue/public/
+blogue/resources/_gen/
+blogue/.hugo_build.lock
