@@ -1,0 +1,7 @@
+# Fichiers inutiles (ou secrets) à ne pas copier dans l'image Docker.
+.git
+.github
+.env
+blogue
+__pycache__
+*.pyc
