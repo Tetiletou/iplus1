@@ -77,6 +77,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 # Base de données : PostgreSQL ---------------------------------------------
 # Les valeurs viennent du .env. POSTGRES_HOST vaut « db », le nom du service
 # PostgreSQL dans compose.yaml : Docker le traduit en adresse réseau.
+# Les valeurs sensibles sont dans .env qui lui n'est pas envoyé à GitHub car dans .gitignore
 
 DATABASES = {
     "default": {
