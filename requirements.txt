@@ -1,0 +1,4 @@
+# Dépendances Python d'iplus1, versions figées pour que tout le monde
+# (moi, la CI, le serveur) installe exactement la même chose.
+Django==5.2.20          # version LTS : correctifs de sécurité jusqu'en avril 2028
+psycopg[binary]==3.3.10 # pilote qui permet à Django de parler à PostgreSQL

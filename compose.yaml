@@ -1,0 +1,34 @@
+# Deux services : la base de données PostgreSQL et l'application Django.
+# Démarrer : docker compose up --build   |   Arrêter : docker compose down
+
+services:
+  db:
+    image: postgres:17
+    env_file: .env  # POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD
+    volumes:
+      # Les données survivent à l'arrêt des conteneurs.
+      - donnees_db:/var/lib/postgresql/data
+    healthcheck:
+      # « Es-tu prêt à recevoir des connexions ? », toutes les 5 secondes.
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  web:
+    build: .
+    env_file: .env
+    environment:
+      POSTGRES_HOST: db  # nom du service ci-dessus
+    ports:
+      - "8000:8000"      # http://localhost:8000 sur ma machine
+    volumes:
+      # Le code de ma machine est monté dans le conteneur : une modification
+      # est visible tout de suite, sans reconstruire l'image.
+      - .:/app
+    depends_on:
+      db:
+        condition: service_healthy  # attendre que PostgreSQL soit prêt
+
+volumes:
+  donnees_db:

@@ -1,0 +1,22 @@
+{# Gabarit de base : toutes les pages d'iplus1 en héritent avec {% extends "base.html" %}. #}
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}iplus1{% endblock %}</title>
+  {# Pico.css : feuille de style « sans classes » qui rend le HTML lisible tel quel. #}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2.1.1/css/pico.min.css">
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul><li><strong><a href="{% url 'core:accueil' %}">iplus1</a></strong></li></ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    {% block contenu %}{% endblock %}
+  </main>
+</body>
+</html>
