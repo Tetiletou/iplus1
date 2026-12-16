@@ -1,0 +1,28 @@
+name: Test Python Django et PostgreSQL
+
+# Se déclanche si on pousse sur la branche main ou un fait un PR
+on:
+  push:
+    branches: [ "main" ]
+    
+  pull_request:
+    branches: [ "main" ]
+
+# Par soucis de sécurité. On attribue les prévilèges minimums seulement.   
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest  # choix classique
+    
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: test_db
+          POSTGRES_USER: test_user
+          POSTGRES_PASSWORD: test_password
+        
+    #env:
+     
