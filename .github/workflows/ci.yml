@@ -17,18 +17,14 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:  # même credentials que .env.example
-  POSTGRES_DB: iplus1
-  POSTGRES_USER: iplus1
-  POSTGRES_PASSWORD: remplacer-par-un-mot-de-passe
-
 jobs:
   tests:
     runs-on: ubuntu-latest  # choix classique
+    timeout-minutes: 10     # Si on a pas de résultat après 10 minutes, la job est annulé
     
     services:
       postgres:
-        image: postgres:17 # même version fixé que dans compose.yaml
+        image: postgres:17 # même version fixée que dans compose.yaml
         env:
           # même credentials que .env.example
           POSTGRES_DB: iplus1
@@ -36,7 +32,7 @@ jobs:
           POSTGRES_PASSWORD: remplacer-par-un-mot-de-passe
         ports:
           - 5432:5432  # port par défaut utilisé par PostgreSQL
-        options: >-
+        options: >- # On attend que PostgreSQL soit prêt avant de lancer les étapes
           --health-cmd "pg_isready -U iplus1 -d iplus1"
           --health-interval 10s
           --health-timeout 5s
@@ -44,8 +40,6 @@ jobs:
         
     env:
       DJANGO_SECRET_KEY: "ci-test-clé-test"
-      DJANGO_DEBUG: "1"
-      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
       POSTGRES_DB: iplus1
       POSTGRES_USER: iplus1
       POSTGRES_PASSWORD: remplacer-par-un-mot-de-passe
@@ -65,7 +59,7 @@ jobs:
       - name: Installer les dépendances
         run: pip install -r requirements.txt
 
-      - name: Vérifier les migrations # Échouera si un modèle a changer sans migration
+      - name: Vérifier les migrations # Échouera si un modèle a changé sans migration
         run: python manage.py makemigrations --check --dry-run
 
       - name: Lancer les tests
