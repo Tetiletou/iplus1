@@ -1,6 +1,6 @@
 name: Test Python Django et PostgreSQL
 
-# Se déclanche si on pousse sur la branche main ou un fait un PR
+# Se déclenche si on pousse sur la branche main ou un fait un PR
 on:
   push:
     branches: [ "main" ]
@@ -8,21 +8,65 @@ on:
   pull_request:
     branches: [ "main" ]
 
-# Par soucis de sécurité. On attribue les prévilèges minimums seulement.   
+# Par souci de sécurité. On attribue les privilèges minimums seulement.
 permissions:
   contents: read
 
+# Annule l'exécution précédente si on pousse à nouveau sur la même branche
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:  # même credentials que .env.example
+  POSTGRES_DB: iplus1
+  POSTGRES_USER: iplus1
+  POSTGRES_PASSWORD: remplacer-par-un-mot-de-passe
+
 jobs:
-  build:
+  tests:
     runs-on: ubuntu-latest  # choix classique
     
     services:
       postgres:
-        image: postgres:17
+        image: postgres:17 # même version fixé que dans compose.yaml
         env:
-          POSTGRES_DB: test_db
-          POSTGRES_USER: test_user
-          POSTGRES_PASSWORD: test_password
+          # même credentials que .env.example
+          POSTGRES_DB: iplus1
+          POSTGRES_USER: iplus1
+          POSTGRES_PASSWORD: remplacer-par-un-mot-de-passe
+        ports:
+          - 5432:5432  # port par défaut utilisé par PostgreSQL
+        options: >-
+          --health-cmd "pg_isready -U iplus1 -d iplus1"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
         
-    #env:
+    env:
+      DJANGO_SECRET_KEY: "ci-test-clé-test"
+      DJANGO_DEBUG: "1"
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1"
+      POSTGRES_DB: iplus1
+      POSTGRES_USER: iplus1
+      POSTGRES_PASSWORD: remplacer-par-un-mot-de-passe
+      POSTGRES_HOST: localhost
+      POSTGRES_PORT: '5432'
      
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurer Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          cache: 'pip'
+
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+
+      - name: Vérifier les migrations # Échouera si un modèle a changer sans migration
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Lancer les tests
+        run: python manage.py test
