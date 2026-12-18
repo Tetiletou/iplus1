@@ -1,12 +1,21 @@
 # iplus1
 
-**iplus1** est une plateforme web pour les apprenants de langues qui pratiquent l'acquisition par l'input compréhensible selon la méthode de Stephen Krashen et de son hypothèse "i + 1": on progresse en comprenant un contenu juste un peu au-dessus de son niveau.
+**iplus1** est une plateforme web pour les apprenants de langues qui pratiquent l'acquisition par l'input compréhensible selon la méthode de Stephen Krashen et de son hypothèse "i + 1" : on progresse en comprenant un contenu juste un peu au-dessus de son niveau.
 
-La plateforme permet d'enregistrer les vidéos, chaînes, podcasts et livres consultés, de calculer ses heures d'exposition par langue, et de classer chaque contenu selon sa difficulté, de super débutant à natif.
+Tous les apprenants d'une nouvelle langue savent qu'il est facile de se perdre dans les nombreuses ressources d'apprentissage : des chaînes YouTube, des podcasts, des plateformes, des applications, des livres, des leçons avec tuteur, etc. Personnellement, pour avoir appris l'espagnol, l'allemand et le mandarin au cours des dernières années, je sais à quel point il est important de garder une structure afin de savoir où nous en sommes pour évaluer la progression et revenir plus facilement aux outils qui fonctionnent pour nous. Les bonnes ressources sont là, elles existent. Il faut savoir où les trouver.
 
-À terme, les usagers pourront noter et partager leurs contenus favoris, afin de recommander aux débutants des ressources classées par difficulté.
+La plateforme **iplus1** s'adresse à tous les apprenants d'une ou plusieurs langues. Des apprenants qui consomment beaucoup d'input compréhensible sous diverses formes et qui cherchent constamment du contenu de qualité, adapté à leur niveau. 
+
+Des plateformes d'enseignement très riches comme Dreaming (DreamingSpanish et DreamingFrench) demeurent nichées dans ces langues seulement et rendent l'intégration de ressources externes difficile. Également, une application comme Tracking Languages qui permet de comptabiliser son temps d'exposition, n'a pas de dimension communautaire. 
+
+La plateforme **iplus1** permet d'enregistrer les vidéos, chaînes, podcasts et livres consultés, de calculer ses heures d'exposition par langue, et de classer chaque contenu selon sa difficulté, de super débutant à natif. À terme, les usagers pourront noter et partager leurs contenus favoris, afin de recommander aux autres apprenants des ressources classées par difficulté et degré d'appréciation. Tout est centralisé ici, ce qui permet de voir sa progression, de rester motivé et de trouver facilement du contenu à son niveau, gratuitement.
+
+Il n'est pas prévu pour le moment de créer une version mobile de cette plateforme. 
 
 *Projet réalisé dans le cadre du cours INF1410 (Université TÉLUQ).*
+
+## Blogue du projet
+Vous pouvez suivre le développement dans [le journal de bord du projet](https://tetiletou.github.io/iplus1/)!
 
 ## Démarrer le projet en local
 
