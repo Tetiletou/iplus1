@@ -2,7 +2,7 @@
 
 **iplus1** est une plateforme web pour les apprenants de langues qui pratiquent l'acquisition par l'input compréhensible selon la méthode de Stephen Krashen et de son hypothèse "i + 1" : on progresse en comprenant un contenu juste un peu au-dessus de son niveau.
 
-Tous les apprenants d'une nouvelle langue savent qu'il est facile de se perdre dans les nombreuses ressources d'apprentissage : des chaînes YouTube, des podcasts, des plateformes, des applications, des livres, des leçons avec tuteur, etc. Personnellement, pour avoir appris l'espagnol, l'allemand et le mandarin au cours des dernières années, je sais à quel point il est important de garder une structure afin de savoir où nous en sommes pour évaluer la progression et revenir plus facilement aux outils qui fonctionnent pour nous. Les bonnes ressources sont là, elles existent. Il faut savoir où les trouver.
+Tous les apprenants d'une nouvelle langue savent qu'il est facile de se perdre dans les nombreuses ressources d'apprentissage : des chaînes YouTube, des podcasts, des plateformes, des applications, des livres, des leçons avec tuteur, etc. Personnellement, pour avoir appris l'espagnol, l'allemand et le mandarin au cours des dernières années, je sais à quel point il est important de garder une structure afin de savoir où nous en sommes pour évaluer la progression et revenir plus facilement aux outils qui fonctionnent pour nous. Les bonnes ressources sont là, elles existent. Il faut savoir où les trouver et quand les utiliser.
 
 La plateforme **iplus1** s'adresse à tous les apprenants d'une ou plusieurs langues. Des apprenants qui consomment beaucoup d'input compréhensible sous diverses formes et qui cherchent constamment du contenu de qualité, adapté à leur niveau. 
 
