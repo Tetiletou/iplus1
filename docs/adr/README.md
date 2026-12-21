@@ -14,7 +14,11 @@ Les ADR se veulent être simples et courts. Dans un [billet de blog de Michael N
 
 Un ADR complet selon Nygard devrait tenir entre 1 et 2 pages. L'idée est qu'il puisse informer un nouveau contributeur (ou un ancien ayant un blanc de mémoire), pourquoi les choses sont ainsi dans le projet. Le format doit être clair, détaillé, telle une conversation 1 à 1 pour expliquer les différents choix en connaissance de cause. Le format markdown (.md) sera utilisé.
 
-Les ADR qui seront rédigés dans ce projet auront un 6e point qui sera les alternatives considérées (tel que mentionné dans [l'issue #22](https://github.com/Tetiletou/iplus1/issues/22)). Cette information pourrait être incluse dans le contexte ou la décision mais je crois qu'il est pertinent d'isoler explicitement ce type d'information afin d'éviter à la personne lisant l'ADR d'avoir à la chercher.
+*Les ADR qui seront rédigés dans ce projet auront un 6e point qui sera les alternatives considérées (tel que mentionné dans [l'issue #22](https://github.com/Tetiletou/iplus1/issues/22)). Cette information pourrait être incluse dans le contexte ou la décision mais je crois qu'il est pertinent d'isoler explicitement ce type d'information afin d'éviter à la personne lisant l'ADR d'avoir à la chercher.
+
+** Le statut sera placé en en-tête du document plutôt que dans un point plus loin. L'idée étant que rapidement, nous pouvons voir le statut actuel, 
+
+*** Une section référence sera ajoutée à la fin du document ADR au besoin dans le but de pointer vers les liens pertinents du projet. 
 
 ## Conventions 
 Afin de standardiser la nomenclature des ADR, la convention dans [le projet adr-tools de npryce](https://github.com/npryce/adr-tools) sera utilisée. Cette dernière respecte celle de Nygard (doc/arch/adr-NNN.md) où NNN est un nombre qui s'incrémente sans jamais se répéter. Un ADR accepté n'est plus modifié. Une nouvelle décision donne lieu à un nouvel ADR. On garde ainsi une trace du cheminement.
