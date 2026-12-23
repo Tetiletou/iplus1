@@ -16,10 +16,27 @@ L'évaluation est facultative. Un apprenant pourrait en pratique ne rien évalue
 Enfin, la phase 2 prévoit des suggestions basées sur les évaluations de la communauté [(issue #16)](https://github.com/Tetiletou/iplus1/issues/16). Il faut donc pouvoir regrouper toutes les évaluations d'une même ressource.
 
 ## Décision
+Je modélise la relation entre les usagers et les ressources comme étant de plusieurs-à-plusieurs (many-to-many), à l'aide d'une table d'association que je définis moi-même (user_resource), afin d'y ajouter les champs d'évaluation.
 
+- `resource` : Une ressource est enregistrée une seule fois indépendamment du nombre d'apprenants qui la consomment. Elle est définie par un titre, le type, la langue, le lien (facultatif), sa durée.
+- `user_resource` : il s'agit du lien entre un usager et une ressource. Ce lien contient l'appréciation, la difficulté perçue et le niveau de l'apprenant au moment d'évaluer. Puisque l'évaluation est facultative, ces 3 champs peuvent être vides. Une contrainte d'unicité sur un couple donné apprenant-ressource (user_resource) garantit une seule évaluation par apprenant et par ressource.
+- `listening_session` : une séance d'écoute décrite par la date et la durée en minutes qui sera rattachée à `user_resource`. L'idée étant qu'un apprenant peut consommer plusieurs fois la même ressource. 
 
 ## Alternatives considérées
+Pour le catalogue
+- **Une copie de la ressource par usager** : plus simple au départ, mais
+  la même vidéo existerait en plusieurs exemplaires. Il serait difficile
+  de regrouper ses évaluations pour les suggestions de la phase 2.
 
+Pour l'évaluation
+- **Dans `resource`** : une seule évaluation possible par ressource,
+  alors que chaque apprenant doit pouvoir donner la sienne.
+- **Un `ManyToManyField` sans table explicite** : la table générée par
+  Django contient seulement le lien entre les deux modèles. Elle ne peut
+  pas porter l'appréciation, la difficulté et le niveau.
+- **Dans `listening_session`** : une ressource écoutée cinq fois pourrait
+  avoir cinq évaluations du même apprenant. Il faudrait choisir laquelle
+  compte dans la moyenne.
 
 ## Conséquences
 
