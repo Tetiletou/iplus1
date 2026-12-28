@@ -42,7 +42,7 @@ Pour l'évaluation
 Pour les données
 - (+) Les informations d'une ressource ne sont pas dupliquées.
 - (+) Une seule évaluation par ressource par personne est garantie par PostgreSQL, pas
-  seulement par le code (voir [ADR 0001](https://github.com/Tetiletou/iplus1/blob/docs/adr/docs/adr/0001-django-postgresql.md)).
+  seulement par le code (voir [ADR 0001](0001-django-postgresql.md)).
 - (−) Il faut éviter les doublons dans le catalogue, par exemple avec une
   contrainte d'unicité sur le lien. Elle ne couvre pas les ressources
   sans lien, comme un livre.
@@ -59,7 +59,7 @@ Pour les fonctionnalités
   par langue passent par `listening_session`, `user_resource` et `resource`.
 
 ## Références
-- [ADR 0001](https://github.com/Tetiletou/iplus1/blob/docs/adr/docs/adr/0001-django-postgresql.md) : Django et PostgreSQL
+- [ADR 0001](0001-django-postgresql.md) : Django et PostgreSQL
 - [Issue #7](https://github.com/Tetiletou/iplus1/issues/7) : enregistrer une ressource
 - [Issue #11](https://github.com/Tetiletou/iplus1/issues/11) : enregistrer une séance d'écoute
 - [Issue #12](https://github.com/Tetiletou/iplus1/issues/12) : évaluer un contenu
