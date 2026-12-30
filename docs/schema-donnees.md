@@ -1,5 +1,7 @@
 # Schéma de données
 
+Diagramme travaillé et corrigé dans [mermaid.live](https://mermaid.live/)
+
 ```mermaid
 erDiagram
     APPRENANT ||--o{ APPRENANT_LANGUE : "apprend"
@@ -8,6 +10,10 @@ erDiagram
     APPRENANT ||--o{ APPRENANT_RESSOURCE : "a dans sa bibliothèque"
     RESSOURCE ||--o{ APPRENANT_RESSOURCE : "est ajoutée dans une bibliothèque"
     APPRENANT_RESSOURCE ||--o{ SEANCE : "est consommée pendant"
+    APPRENANT_LANGUE ||--o{ NIVEAU_APPRENANT : "évolue selon"
+    CHAINE |o--o{ RESSOURCE : "publie"
+    APPRENANT ||--o{ CHAINE_FAVORITE : "enregistre"
+    CHAINE ||--o{ CHAINE_FAVORITE : "est enregistrée comme"
 
     APPRENANT {
         int id PK
@@ -34,6 +40,7 @@ erDiagram
         string lien UK "facultatif"
         int duree_minutes "facultatif"
         int langue_id FK "NOT NULL"
+        int chaine_id FK "facultatif"
     }
     APPRENANT_RESSOURCE {
         int id PK
@@ -49,5 +56,21 @@ erDiagram
         int apprenant_ressource_id FK "NOT NULL"
         date date_seance "NOT NULL"
         int duree_minutes "NOT NULL, plus grand que 0"
+    }
+    NIVEAU_APPRENANT {
+        int id PK
+        int apprenant_langue_id FK "NOT NULL"
+        int niveau "NOT NULL, 1 à 7"
+        datetime date_changement "NOT NULL"
+    }
+    CHAINE {
+        int id PK
+        string nom "NOT NULL"
+        string lien UK "facultatif"
+    }
+    CHAINE_FAVORITE {
+        int id PK
+        int apprenant_id FK "NOT NULL, paire unique avec chaine_id"
+        int chaine_id FK "NOT NULL"
     }
 ```
